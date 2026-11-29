@@ -1,46 +1,331 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9ff">
-  <meta name="description" content="DreamLite2 — a new chapter in lightweight image generation. Project overview and research preview.">
-  <meta property="og:title" content="DreamLite2 — A little model. A bigger imagination.">
-  <meta property="og:description" content="DreamLite2: a new chapter in lightweight image generation.">
-  <link rel="canonical" href="https://echrao.github.io/DreamLite2/">
-  <meta property="og:url" content="https://echrao.github.io/DreamLite2/">
-  <title>DreamLite2 — A little model. A bigger imagination.</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafbfd">
+<meta name="description" content="Explore DreamLite2 image generation, single- and multi-image editing, and interactive editing recorded on iPhone 17 Pro.">
+<title>DreamLite2 — Efficient On-Device Image Generation and Editing</title>
+<link rel="icon" href="assets/image-01.webp">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="#" aria-label="DreamLite2 home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="currentColor"/><circle cx="25" cy="6" r="3" fill="currentColor"/></svg><span>DreamLite<span class="mark-two">2</span></span></a>
-    <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#about">About</a></nav>
-    <a role="link" aria-disabled="true" tabindex="-1" title="Code coming soon" class="header-code"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-4a3.5 3.5 0 0 0-1-3c3 0 6-1 6-5a4 4 0 0 0-1-3c0-1 0-2-1-3-2 0-3 1-3 1a11 11 0 0 0-6 0S8 3 6 3C5 4 5 5 5 6a4 4 0 0 0-1 3c0 4 3 5 6 5a3.5 3.5 0 0 0-1 3v4"/></svg><span>Code</span><span aria-hidden="true">·</span><span>Soon</span></a>
-  </header>
-  <main id="main">
-    <section class="hero" id="overview">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> THE NEXT CHAPTER OF DREAMLITE <span class="preview-label">Research preview</span></div>
-        <h1>DreamLite<span class="title-two">2<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg></span></h1>
-        <h2>A little model.<br class="mobile-break"> A bigger imagination.</h2>
-        <p class="hero-description">A new chapter in lightweight image generation.<br>From a few words to a world of possibilities.</p>
-        <div class="hero-actions"><a role="link" aria-disabled="true" tabindex="-1" title="Code coming soon" class="button primary">Code · Coming soon</a><a class="button secondary" href="#about">About the project <span aria-hidden="true">↓</span></a></div>
-        <div class="resource-pills"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z M14 3v5h4 M9 12h6 M9 16h6"/></svg>Paper <small>Coming soon</small></span><a role="link" aria-disabled="true" tabindex="-1" title="Code coming soon"><span aria-hidden="true">⌘</span> Code <small>Coming soon</small></a><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10"/></svg>Model <small>Coming soon</small></span></div>
+<a class="skip-link" href="#overview">Skip to project video</a>
+<nav class="site-nav" aria-label="Main navigation"><a class="nav-brand" href="#top">DreamLite<span>2</span></a><div><a href="#on-device-demos">Demos</a><a href="#generation-samples">Samples</a><a href="#paper">Research</a><a href="#main-results">Results</a></div></nav>
+<main>
+<header class="mast" id="top">
+  <img class="wordmark" src="assets/image-01.webp" alt="DreamLite2">
+  <h1>Efficient On-Device Image Generation and Editing<br class="titlebreak"> with Hybrid Diffusion Transformer</h1>
+
+<div class="authors" aria-label="Authors">
+  <div class="author-row"><span>Haoxiang Rao<sup>*,1,2</sup></span><span>Kailai Feng<sup>*,3</sup></span><span>Yuxiang Wei<sup>†,1</sup></span><span>Bo Chen<sup>1</sup></span><span>Yang Pan<sup>1</sup></span><span>Wei Zhou<sup>1</sup></span><span>Chun Liu<sup>1</sup></span></div>
+  <div class="author-row"><span>Xiaoming Li<sup>2</sup></span><span>Fang Zhao<sup>2</sup></span><span>Caifeng Shan<sup>†,2</sup></span><span>Jagmohan Chauhan<sup>3</sup></span><span>Yuan Gao<sup>†,1</sup></span><span>Daniel K. Du<sup>1</sup></span></div>
+</div>
+<div class="affiliations"><span><sup>1</sup> ByteDance</span><span><sup>2</sup> Nanjing University</span><span><sup>3</sup> University College London</span></div>
+<p class="author-notes"><span><sup>*</sup> Equal contribution.</span><span><sup>†</sup> Corresponding authors.</span></p>
+<div class="resource-links" aria-label="Project resources">
+<a data-resource="paper" href="#paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>Paper</a>
+<a data-resource="code" href="#release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>Code (coming soon)</a>
+<a data-resource="model" href="#release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8zm-9 5 9 5 9-5m-9 5v9m-5-17 10 6"/></svg>Model (coming soon)</a>
+<a data-resource="demo" href="#on-device-demos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>Demo (coming soon)</a>
+<a href="https://github.com/ByteVisionLab/DreamLite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5v14h14v-5"/></svg>DreamLite 1</a>
+</div></header>
+
+<section id="overview" class="overview" aria-label="Project overview video">
+<div class="overview-player"><video id="overview-video" controls playsinline preload="metadata" aria-label="DreamLite2 project overview with original audio">Your browser does not support embedded video.</video></div>
+<div class="video-caption"><span>DreamLite2 in action</span><span>Play the film with sound</span></div>
+<div class="highlights" aria-label="Project highlights"><div><strong>0.39B</strong><span>Denoising backbone</span></div><div><strong>4 steps</strong><span>Mobile inference</span></div><div><strong>Up to 4</strong><span>Reference images</span></div></div>
+</section>
+<section id="on-device-demos" aria-labelledby="demos-title">
+  <div class="section-heading"><h2 class="section-title" id="demos-title">On-device demos</h2>
+  <p class="device-line"><svg width="15" height="19" viewBox="0 0 15 20" aria-hidden="true"><rect x="2.8" y="1.4" width="9.4" height="17.2" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.2 3.6h2.6m-2.6 12.9h2.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>iPhone 17 Pro <span>·</span> Recorded on device</p></div>
+  <div class="gallery">
+  <article class="card" data-card="generation" aria-labelledby="title-generation">
+    <div class="viewer-slot"></div>
+    <div class="copy"><h3 id="title-generation">Image Generation</h3><p>Generate a portrait from a text prompt.</p></div>
+  </article>
+  <article class="card" data-card="editing" aria-labelledby="title-editing">
+    <div class="viewer-slot"></div>
+    <div class="copy"><h3 id="title-editing">Image Editing</h3>
+    <div class="switch" role="group" aria-label="Editing example"><button type="button" data-clip="single" aria-pressed="true">Single image</button><button type="button" data-clip="multi" aria-pressed="false">Multi-image</button></div>
+    <p class="edit-description" aria-live="polite">Remove the glasses from a portrait.</p></div>
+  </article>
+  <article class="card" data-card="interactive" aria-labelledby="title-interactive">
+    <div class="viewer-slot"></div>
+    <div class="copy"><h3 id="title-interactive">Interactive Editing</h3><p>Generate a floral portrait, then mark the flower to remove it.</p></div>
+  </article>
+  </div>
+</section>
+<section class="results-section" id="generation-samples" aria-labelledby="samples-title">
+    <h2 class="section-title" id="samples-title">Samples</h2>
+    <p class="samples-instruction">Click on any image to view it in full resolution along with the prompt.</p>
+    <div class="sample-gallery">
+      <div class="sample-heading"><h3 id="sample-heading-gen">Generated Samples</h3><p>Text-to-image generation results</p></div>
+      <div class="sample-heading"><h3 id="sample-heading-edit">Edited Samples</h3><p>Text-guided image editing results</p></div>
+      <div class="sample-column" role="group" aria-labelledby="sample-heading-gen">
+        <div class="sample-row" style="--tracks:minmax(0,2.4fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="15" data-kind="gen" data-original="assets/image-02.webp" aria-label="Generated: A woman resting her chin on her hand beside a window" aria-describedby="prompt-gen-15" aria-haspopup="dialog">
+            <img src="assets/image-03.webp" width="1536" height="640" alt="A woman resting her chin on her hand beside a window" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-15">A seated woman in a white shirt, resting her chin on her right hand beside a window.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="13" data-kind="gen" data-original="assets/image-04.webp" aria-label="Generated: A man in a linen shirt with his arms crossed" aria-describedby="prompt-gen-13" aria-haspopup="dialog">
+            <img src="assets/image-05.webp" width="1024" height="1024" alt="A man in a linen shirt with his arms crossed" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-13">Waist-up portrait of a man in a linen shirt with his arms crossed.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="2" data-kind="gen" data-original="assets/image-06.webp" aria-label="Generated: A laughing anime character at sunset" aria-describedby="prompt-gen-2" aria-haspopup="dialog">
+            <img src="assets/image-07.webp" width="1024" height="1024" alt="A laughing anime character at sunset" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-2">An anime portrait of a short-haired woman laughing with closed eyes at sunset.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="3" data-kind="gen" data-original="assets/image-08.webp" aria-label="Generated: A pixel-art castle beside a river under two planets" aria-describedby="prompt-gen-3" aria-haspopup="dialog">
+            <img src="assets/image-09.webp" width="1024" height="1024" alt="A pixel-art castle beside a river under two planets" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-3">An 8-bit castle beside a river, with two planets in the sky.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,2.4fr)">
+          <button class="sample-tile" type="button" data-pair="14" data-kind="gen" data-original="assets/image-10.webp" aria-label="Generated: Waves breaking below a lighthouse on a rocky coast" aria-describedby="prompt-gen-14" aria-haspopup="dialog">
+            <img src="assets/image-11.webp" width="1536" height="640" alt="Waves breaking below a lighthouse on a rocky coast" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-14">A Maine lighthouse above a rocky shore with breaking waves, dreamlike painting.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="7" data-kind="gen" data-original="assets/image-12.webp" aria-label="Generated: An older woman in a knitted sweater by a window" aria-describedby="prompt-gen-7" aria-haspopup="dialog">
+            <img src="assets/image-13.webp" width="1024" height="1024" alt="An older woman in a knitted sweater by a window" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-7">A soft window-light portrait of an older woman in a knitted sweater.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="10" data-kind="gen" data-original="assets/image-14.webp" aria-label="Generated: A miniature clay figure beside an iceberg" aria-describedby="prompt-gen-10" aria-haspopup="dialog">
+            <img src="assets/image-15.webp" width="1024" height="1024" alt="A miniature clay figure beside an iceberg" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-10">A miniature clay scene of a girl in a raincoat in front of an iceberg.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="11" data-kind="gen" data-original="assets/image-16.webp" aria-label="Generated: A film-style portrait of a woman in round glasses" aria-describedby="prompt-gen-11" aria-haspopup="dialog">
+            <img src="assets/image-17.webp" width="1024" height="1024" alt="A film-style portrait of a woman in round glasses" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-11">Soft-focus film portrait of a woman with round glasses and a seventies shag haircut.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="12" data-kind="gen" data-original="assets/image-18.webp" aria-label="Generated: A watercolor lake between wooded hills" aria-describedby="prompt-gen-12" aria-haspopup="dialog">
+            <img src="assets/image-19.webp" width="1024" height="1024" alt="A watercolor lake between wooded hills" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-12">A pastel watercolor of a lake between rolling hills and tall trees.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="4" data-kind="gen" data-original="assets/image-20.webp" aria-label="Generated: A ceramic teacup beside loose tea leaves" aria-describedby="prompt-gen-4" aria-haspopup="dialog">
+            <img src="assets/image-21.webp" width="1024" height="1024" alt="A ceramic teacup beside loose tea leaves" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-4">A steaming ceramic teacup on a wooden counter, with loose tea leaves beside it.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="5" data-kind="gen" data-original="assets/image-22.webp" aria-label="Generated: A teal sofa and floor lamp below a tall window" aria-describedby="prompt-gen-5" aria-haspopup="dialog">
+            <img src="assets/image-23.webp" width="1024" height="1024" alt="A teal sofa and floor lamp below a tall window" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-gen-5">A split-level living room with a teal sofa in front of a tall window and a floor lamp to its right.</span>
+          </button>
+        </div>
       </div>
-      <div class="hero-footnote"><span>Lightweight by design. Open to possibility.</span><a href="#about">About the project <span aria-hidden="true">↓</span></a></div>
-    </section>
+      <div class="sample-column" role="group" aria-labelledby="sample-heading-edit">
+        <div class="sample-row" style="--tracks:minmax(0,2.4fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="15" data-kind="edit" data-original="assets/image-24.webp" aria-label="Edited: The seated woman with her right hand lowered" aria-describedby="prompt-edit-15" aria-haspopup="dialog">
+            <img src="assets/image-25.webp" width="1536" height="640" alt="The seated woman with her right hand lowered" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-15">Lower her right hand to her lap and keep her head at the same angle. Preserve her facial features and the framing.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="13" data-kind="edit" data-original="assets/image-26.webp" aria-label="Edited: The man in the linen shirt with his arms lowered" aria-describedby="prompt-edit-13" aria-haspopup="dialog">
+            <img src="assets/image-27.webp" width="1024" height="1024" alt="The man in the linen shirt with his arms lowered" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-13">Take the man from img 1, uncross his arms and let them rest at his sides, and keep his shirt and the waist-up framing.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="2" data-kind="edit" data-original="assets/image-28.webp" aria-label="Edited: The smiling anime character with open eyes" aria-describedby="prompt-edit-2" aria-haspopup="dialog">
+            <img src="assets/image-29.webp" width="1024" height="1024" alt="The smiling anime character with open eyes" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-2">Open her eyes while keeping her smile and the sunset.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="3" data-kind="edit" data-original="assets/image-30.webp" aria-label="Edited: The castle sky with a crescent moon and one planet" aria-describedby="prompt-edit-3" aria-haspopup="dialog">
+            <img src="assets/image-31.webp" width="1024" height="1024" alt="The castle sky with a crescent moon and one planet" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-3">Replace the larger planet with a crescent moon. Keep the smaller planet.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,2.4fr)">
+          <button class="sample-tile" type="button" data-pair="14" data-kind="edit" data-original="assets/image-32.png" aria-label="Edited: The Maine lighthouse with its beacon shining over the waves" aria-describedby="prompt-edit-14" aria-haspopup="dialog">
+            <img src="assets/image-33.webp" width="1536" height="640" alt="The Maine lighthouse with its beacon shining over the waves" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-14">Turn on the lighthouse beacon. Match the beam to the painting style and preserve the breaking waves.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="7" data-kind="edit" data-original="assets/image-34.webp" aria-label="Edited: The older woman rendered as a charcoal portrait" aria-describedby="prompt-edit-7" aria-haspopup="dialog">
+            <img src="assets/image-35.webp" width="1024" height="1024" alt="The older woman rendered as a charcoal portrait" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-7">Render the portrait as a charcoal drawing. Preserve her likeness and pose.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="10" data-kind="edit" data-original="assets/image-36.webp" aria-label="Edited: The clay figure in a yellow raincoat beside the iceberg" aria-describedby="prompt-edit-10" aria-haspopup="dialog">
+            <img src="assets/image-37.webp" width="1024" height="1024" alt="The clay figure in a yellow raincoat beside the iceberg" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-10">Change the raincoat to bright yellow. Keep the rain and iceberg.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="11" data-kind="edit" data-original="assets/image-38.jpeg" aria-label="Edited: The woman in round glasses with shoulder-length waves" aria-describedby="prompt-edit-11" aria-haspopup="dialog">
+            <img src="assets/image-39.webp" width="1024" height="1024" alt="The woman in round glasses with shoulder-length waves" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-11">Change the woman’s hairstyle to shoulder-length waves.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="12" data-kind="edit" data-original="assets/image-40.webp" aria-label="Edited: A small wooden rowboat beside the lake shore" aria-describedby="prompt-edit-12" aria-haspopup="dialog">
+            <img src="assets/image-41.webp" width="1024" height="1024" alt="A small wooden rowboat beside the lake shore" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-12">Add a small wooden rowboat near the left shore. Match the watercolor style.</span>
+          </button>
+        </div>
+        <div class="sample-row" style="--tracks:minmax(0,1fr) minmax(0,1fr)">
+          <button class="sample-tile" type="button" data-pair="4" data-kind="edit" data-original="assets/image-42.webp" aria-label="Edited: The steaming teacup with the loose leaves removed" aria-describedby="prompt-edit-4" aria-haspopup="dialog">
+            <img src="assets/image-43.webp" width="1024" height="1024" alt="The steaming teacup with the loose leaves removed" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-4">Remove the loose tea leaves. Keep the cup and steam.</span>
+          </button>
+          <button class="sample-tile" type="button" data-pair="5" data-kind="edit" data-original="assets/image-44.webp" aria-label="Edited: A snowy forest outside the living room window" aria-describedby="prompt-edit-5" aria-haspopup="dialog">
+            <img src="assets/image-45.webp" width="1024" height="1024" alt="A snowy forest outside the living room window" loading="lazy" decoding="async">
+            <span class="tile-prompt" id="prompt-edit-5">Replace the view through the window with a snowy forest. Preserve the window frame, sofa, and lamp.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="intro section-container" id="about" aria-labelledby="intro-title">
-      <div class="section-kicker">SMALL FOOTPRINT. OPEN POSSIBILITIES.</div>
-      <div class="intro-layout"><h2 id="intro-title">Good things come<br>in lighter models.</h2><div><p>DreamLite2 continues the exploration of lightweight image generation. We are developing the next chapter of DreamLite, with research details and release information to follow.</p><a class="text-link" href="https://carlofkl.github.io/dreamlite/" target="_blank" rel="noopener noreferrer">Meet the original DreamLite <span aria-hidden="true">↗</span></a></div></div>
-      <div class="capabilities"><div><span>01 / DIRECTION</span><h3>Lightweight by design.</h3><p>Continuing the exploration of compact models for visual generation.</p></div><div><span>02 / FOCUS</span><h3>Ideas into images.</h3><p>Exploring image generation through natural language.</p></div><div><span>03 / RESEARCH</span><h3>A new chapter.</h3><p>Follow the project as the methodology and release take shape.</p></div></div>
-    </section>
+<section class="results-section" id="paper" aria-labelledby="paper-title">
+<h2 class="section-title" id="paper-title">About DreamLite2</h2>
+<div class="research-copy">
+<p>Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce <strong>DreamLite2</strong>, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices.</p>
+<p>DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear and full attention to balance computational efficiency and visual modeling capacity. A lightweight module further downsamples VAE latents to reduce per-step computation, yielding an overall spatial downsampling factor of 32× relative to the input image.</p>
+<p>For training, we first adopt progressive omni pretraining followed by supervised fine-tuning to establish complementary generation and editing capabilities. Task-specific post-training then refines a generation expert through on-policy distillation (OPD) from a strong server-side teacher and an editing expert through reinforcement learning. Their complementary capabilities are consolidated into a unified compact model through task-routed multi-teacher OPD.</p>
+<p>Finally, a two-stage step-distillation pipeline enables four-step, 1024 × 1024 image generation and editing in under 3 seconds on an iPhone 17 Pro. Experiments show that DreamLite2 outperforms existing on-device models, delivering high-quality, versatile image generation and editing under mobile resource constraints.</p>
+</div>
+<div class="method-notes"><article><span class="method-label">Architecture</span><h3>A compact unified model</h3><p>A 0.39B-parameter hybrid DiT backbone combines lightweight spatial compression with full and linear attention for efficient visual-token processing.</p></article><article><span class="method-label">Training</span><h3>Complementary task experts</h3><p>Generation and editing experts guide a unified student through task-routed, multi-teacher on-policy distillation.</p></article><article><span class="method-label">Deployment</span><h3>Four-step mobile inference</h3><p>On-policy step distillation followed by DMD2 refinement reduces sampling to four steps for on-device use.</p></article></div>
+</section>
+<section class="results-section" id="deployment" aria-labelledby="deployment-title"><h2 class="section-title" id="deployment-title">On-device performance</h2>
+<p class="section-intro">Four-step inference at 1024 × 1024. End-to-end latency is averaged over four seeds.</p>
+<div class="benchmark-block"><div class="table-scroll" tabindex="0" role="region" aria-label="Mobile latency, peak memory, and model size"><table class="latency-table"><colgroup></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+<thead><tr><th scope="col" rowspan="2">Task</th><th scope="colgroup" colspan="2">iPhone 17 Pro</th><th scope="colgroup" colspan="2">Xiaomi 15 Pro</th></tr>
+<tr><th scope="col">Latency (s)</th><th scope="col">Peak memory (MiB)</th><th scope="col">Latency (s)</th><th scope="col">Peak memory (MiB)</th></tr></thead><tbody>
+<tr><th scope="row">Text-to-image</th><td><strong>1.926</strong></td><td>1791.0</td><td>2.069</td><td>1385.3</td></tr>
+<tr><th scope="row">Editing · 1 reference</th><td>2.782</td><td>2458.0</td><td>6.866</td><td>1440.3</td></tr>
+<tr><th scope="row">Editing · 2 references</th><td>3.685</td><td>2507.0</td><td>10.659</td><td>1455.3</td></tr>
+<tr><th scope="row">Editing · 3 references</th><td>4.771</td><td>2615.0</td><td>31.695</td><td>1437.9</td></tr>
+<tr><th scope="row">Editing · 4 references</th><td>5.333</td><td>2859.0</td><td>44.975</td><td>1502.5</td></tr>
+<tr class="model-size"><th scope="row">Model size (MiB)</th><td colspan="2">1485.55</td><td colspan="2"></td></tr>
+</tbody></table></div><p class="table-note">End-to-end time includes prompt processing through in-memory PNG encoding. Model loading, compilation, warmup, and file writing are excluded. Source: <a id="supplementary-download" href="https://github.com/Carlofkl/DreamLite2-project/raw/46213f03f273ac4b61e7bf74225feefc6e3257b1/assets/supplementary.pdf" download="supplementary.pdf">supplementary material, Table S7</a>.</p></div>
+</section>
+  <section class="results-section" id="visual-results" aria-labelledby="visual-title">
+    <h2 class="section-title" id="visual-title">Visual Results</h2>
+    <figure class="result-figure" data-title="Text-to-image generation results">
+      <button class="figure-open" type="button" data-figure="3" aria-label="Enlarge generation comparison"><img src="assets/image-46.webp" width="3500" height="1800" loading="lazy" alt="Eight text-to-image models compared on fashion, a café group portrait, red pandas, and an autumn forest."></button>
+      <figcaption><span>Qualitative comparison of text-to-image generation results. The corresponding prompts are shown below the images.</span><button type="button" class="enlarge" data-figure="3" aria-label="Enlarge generation comparison">Enlarge</button></figcaption>
+    </figure>
+<figure class="result-figure" data-title="Image editing results">
+      <button class="figure-open" type="button" data-figure="4" aria-label="Enlarge editing comparison"><img src="assets/image-47.webp" width="3500" height="2496" loading="lazy" alt="Source images and model outputs for six edits, including glasses removal, marked edits, and two- to four-image references."></button>
+      <figcaption><span>Qualitative comparison of image editing results. DreamLite2 supports single-image editing, interactive editing, and multi-image editing with two to four reference images. Editing instructions are shown below the images.</span><button type="button" class="enlarge" data-figure="4" aria-label="Enlarge editing comparison">Enlarge</button></figcaption>
+    </figure>
+  </section>
+  <section class="results-section" id="main-results" aria-labelledby="main-title">
+    <h2 class="section-title" id="main-title">Main Results</h2>
+    <div class="benchmark-block"><div class="table-title" id="benchmark-title"><span>Quantitative comparison of image generation and editing models across eight benchmarks.</span></div>
+    <div class="table-scroll" role="region" aria-labelledby="benchmark-title" tabindex="0">
+    <table aria-labelledby="benchmark-title" aria-describedby="table-note">
+    <thead><tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">Param.</th><th scope="colgroup" colspan="4">Generation Benchmarks</th><th scope="colgroup" colspan="4">Editing Benchmarks</th></tr>
+    <tr><th scope="col">GenEval<span aria-hidden="true">↑</span></th><th scope="col">GenEval2<span aria-hidden="true">↑</span></th><th scope="col">DPG<span aria-hidden="true">↑</span></th><th scope="col">Qwen<span aria-hidden="true">↑</span></th><th scope="col">ImgEdit<span aria-hidden="true">↑</span></th><th scope="col">GEdit<span aria-hidden="true">↑</span></th><th scope="col">RedBench<span aria-hidden="true">↑</span></th><th scope="col">MoI<span aria-hidden="true">↑</span></th></tr></thead>
+    <tbody>
+<tr><th scope="row">FLUX.2-klein-9B </th><td>9B</td><td>0.82</td><td>76.4</td><td>85.6</td><td>49.8</td><td>4.23</td><td>7.71</td><td>3.75</td><td>0.81</td></tr>
+<tr><th scope="row">Fibo-2.0-dev </th><td>8B</td><td>0.82</td><td>72.8</td><td>87.7</td><td>49.9</td><td>4.16</td><td>7.60</td><td>3.91</td><td>0.84</td></tr>
+<tr><th scope="row">Qwen-Image-2.1<sup>‡</sup> </th><td>7B</td><td>0.52</td><td>61.1</td><td>84.4</td><td>54.6</td><td>4.47</td><td>7.92</td><td>4.12</td><td>0.86</td></tr>
+<tr><th scope="row">BAGEL </th><td>7B</td><td>0.82</td><td>70.2</td><td>85.1</td><td>41.6</td><td>3.42</td><td>7.20</td><td>3.09</td><td>0.60</td></tr>
+<tr><th scope="row">LongCat-Image </th><td>6B</td><td>0.87</td><td>77.9</td><td>86.8</td><td>48.1</td><td>4.49</td><td>7.55</td><td>3.91</td><td>0.67</td></tr>
+<tr><th scope="row">Z-Image </th><td>6B</td><td>0.84</td><td>80.7</td><td>86.8</td><td>48.4</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.12</td></tr>
+<tr><th scope="row">FLUX.3-Klein </th><td>6B</td><td>0.78</td><td>77.2</td><td>85.8</td><td>53.1</td><td>3.98</td><td>6.95</td><td>3.77</td><td>0.81</td></tr>
+<tr><th scope="row">OmniGen2 </th><td>4B</td><td>0.80</td><td>68.1</td><td>83.6</td><td>41.1</td><td>3.44</td><td>6.79</td><td>2.61</td><td>0.54</td></tr>
+<tr><th scope="row">Mage-Flow </th><td>4B</td><td>0.89</td><td>77.2</td><td>85.1</td><td>47.6</td><td>4.33</td><td>6.98</td><td>3.62</td><td>0.12</td></tr>
+<tr><th scope="row">FLUX.2-klein-4B </th><td>4B</td><td>0.77</td><td>67.1</td><td>82.8</td><td>47.0</td><td>4.01</td><td>7.14</td><td>3.40</td><td>0.74</td></tr>
+<tr><th scope="row">Lance </th><td>3B</td><td>0.90</td><td>75.6</td><td>84.7</td><td>42.8</td><td>4.45</td><td>7.30</td><td>2.85</td><td>0.60</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="row">InternVL-U </th><td>1.7B</td><td>0.85</td><td>73.0</td><td>85.2</td><td>40.7</td><td>3.94</td><td>6.88</td><td>1.45</td><td>0.39</td></tr>
+<tr><th scope="row">SANA-1.6B </th><td>1.6B</td><td>0.67</td><td>58.8</td><td>84.8</td><td>41.8</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.10</td></tr>
+<tr><th scope="row">Hunyuan-DiT </th><td>1.5B</td><td>0.63</td><td>49.6</td><td>78.9</td><td>39.0</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.10</td></tr>
+<tr><th scope="row">MEISSONIC </th><td>1B</td><td>0.54</td><td>41.6</td><td>69.8</td><td>30.1</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.08</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="row">SANA-0.6B </th><td>0.6B</td><td>0.64</td><td>61.3</td><td>83.6</td><td>38.6</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.10</td></tr>
+<tr><th scope="row">SANA-Sprint </th><td>0.6B</td><td>0.76</td><td>61.1</td><td>81.4</td><td>40.7</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.10</td></tr>
+<tr><th scope="row">Nitro-E-GRPO </th><td>0.3B</td><td>0.70</td><td>57.3</td><td>80.0</td><td>35.1</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.09</td></tr>
+<tr><th scope="row">Mobile-O<sup>†</sup> </th><td>0.5B</td><td>0.74</td><td>60.2</td><td>74.3</td><td>33.8</td><td>2.34</td><td>2.49</td><td>1.30</td><td>0.13</td></tr>
+<tr><th scope="row">Looped-DiT-B32<sup>†</sup> </th><td>0.26B</td><td><u>0.85</u></td><td><u>75.4</u></td><td>85.2</td><td>37.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.10</td></tr>
+<tr><th scope="row">Looped-DiT-B16<sup>†</sup> </th><td>0.26B</td><td><strong>0.87</strong></td><td><strong>79.0</strong></td><td><strong>86.7</strong></td><td>43.7</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>0.11</td></tr>
+<tr><th scope="row">DreamLite </th><td>0.39B</td><td>0.72</td><td>66.1</td><td>85.8</td><td>40.4</td><td><strong>4.11</strong></td><td>6.88</td><td>3.0</td><td>0.52</td></tr>
+<tr><th scope="row">DreamLite-mobile </th><td>0.39B</td><td>0.70</td><td>66.0</td><td>84.7</td><td>41.3</td><td>3.76</td><td>6.66</td><td>2.44</td><td>0.51</td></tr>
+</tbody>
+<tbody class="ours">
+<tr><th scope="row">DreamLite2</th><td>0.39B</td><td>0.75</td><td>66.3</td><td>85.1</td><td><strong>46.0</strong></td><td><u>4.05</u></td><td><strong>7.40</strong></td><td><strong>3.29</strong></td><td><strong>0.72</strong></td></tr>
+<tr><th scope="row">DreamLite2-mobile</th><td>0.39B</td><td>0.72</td><td>65.8</td><td><u>86.4</u></td><td><u>44.4</u></td><td>3.83</td><td><u>7.26</u></td><td><u>3.21</u></td><td><u>0.70</u></td></tr>
+</tbody>
+    </table></div>
+    <p class="table-note" id="table-note"><strong>Bold</strong> and <u>underlined</u> values indicate the best and second-best scores, respectively, among models with fewer than 1B parameters. Dashes indicate unsupported editing tasks. <sup>†</sup> and <sup>‡</sup> denote generation at 512<sub>px</sub> and 2048<sub>px</sub>, respectively. With a 0.39B-parameter denoising backbone, DreamLite2 achieves competitive performance relative to larger server-side models. The “-mobile” label denotes its four-step variant. Looped-DiT achieves better generation performance through its looping mechanism, but incurs higher latency.</p>
+    </div>
+  </section>
 
-  </main>
-
-</body>
-</html>
+<div class="results-section resource-contact">
+<section id="release" aria-labelledby="release-title">
+  <h2 class="section-title" id="release-title">Resources</h2>
+  <div class="release-list">
+    <div><span>Paper</span><span>Link coming soon</span></div>
+    <div><span>Inference code</span><span>Coming soon</span></div>
+    <div><span>Model weights</span><span>Coming soon</span></div>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contact-title">
+  <h2 class="section-title" id="contact-title">Contact</h2>
+  <div class="release-list"><div><span>Project questions</span><a href="https://github.com/echrao/DreamLite2/issues">GitHub Issues</a></div></div>
+</section>
+</div>
+<section class="results-section" id="citation" aria-labelledby="citation-title"><div class="citation-heading"><h2 class="section-title" id="citation-title">BibTeX</h2><button type="button" id="copy-citation">Copy</button></div><pre><code id="bibtex">@misc{rao2026dreamlite2,
+  title={DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer},
+  author={Haoxiang Rao and Kailai Feng and Yuxiang Wei and Bo Chen and Yang Pan and Wei Zhou and Chun Liu and Xiaoming Li and Fang Zhao and Caifeng Shan and Jagmohan Chauhan and Yuan Gao and Daniel K. Du},
+  year={2026},
+  note={Project page; publication details to be updated}
+}</code></pre><p class="citation-status" role="status" aria-live="polite"></p></section>
+<footer><a href="#top">DreamLite2</a><p>Efficient on-device image generation and editing.</p><a href="https://carlofkl.github.io/dreamlite/" target="_blank" rel="noopener">Explore DreamLite</a><img class="visitors-badge" hidden data-online-src="https://visitor-badge.laobi.icu/badge?page_id=echrao.DreamLite2&amp;left_text=Visitors" alt="Visitors counter"></footer>
+</main>
+<template id="viewer-template">
+  <div class="viewer">
+    <div class="stage">
+      <div class="device">
+        <span class="hardware key-a" aria-hidden="true"></span><span class="hardware key-b" aria-hidden="true"></span><span class="hardware key-c" aria-hidden="true"></span><span class="hardware key-d" aria-hidden="true"></span>
+        <div class="screen">
+          <video playsinline preload="none" disablepictureinpicture></video>
+          <span class="air-region" aria-hidden="true"><img src="assets/image-48.png" alt=""></span>
+          <button type="button" class="screen-action" aria-label="Play example"></button>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="play icon-btn" type="button" aria-label="Play example"></button>
+      <input class="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Video position">
+      <span class="clock">0:00</span>
+      <button class="speed" type="button">1×</button>
+      <button class="expand icon-btn" type="button" aria-label="Expand player"></button>
+    </div>
+    <span class="feedback" role="status"></span>
+  </div>
+</template>
+<dialog id="expanded" aria-label="Expanded example"><div class="modal-shell"><div class="modal-heading"><h2></h2><button type="button" id="close-dialog" aria-label="Close expanded player">Close</button></div><div class="modal-target"></div></div></dialog>
+<dialog id="figure-view" aria-labelledby="figure-label"><div class="figure-toolbar"><h2 id="figure-label"></h2><div><button type="button" id="figure-zoom" aria-pressed="false">Zoom in</button><button type="button" id="figure-close" aria-label="Close figure">Close</button></div></div><div class="figure-scroll" tabindex="0" aria-label="Figure detail"><img alt=""></div></dialog>
+<dialog id="sample-view" aria-label="Sample detail">
+  <div class="sample-tools">
+    <div class="sample-paging">
+      <button type="button" class="sample-prev" aria-label="Previous sample">‹</button>
+      <span class="sample-position" aria-live="polite"></span>
+      <button type="button" class="sample-next" aria-label="Next sample">›</button>
+    </div>
+    <div class="sample-modes" role="group" aria-label="Sample version">
+      <button type="button" data-mode="gen" aria-pressed="true">Generated</button>
+      <button type="button" data-mode="edit" aria-pressed="false">Edited</button>
+    </div>
+    <div class="sample-actions">
+      <button type="button" class="sample-zoom" aria-pressed="false">View at 100%</button>
+      <button type="button" class="sample-close">Close</button>
+    </div>
+  </div>
+  <div class="sample-frame" tabindex="0" aria-label="Full-resolution image"><img alt=""></div>
+  <div class="sample-caption"><h3>Prompt</h3><p></p></div>
+</dialog>
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+<script src="offline-media.js"></script>
+</body></html>
