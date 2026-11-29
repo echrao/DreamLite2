@@ -1,7 +1,6 @@
 (() => {
   const media = {
     overview: { count: 16, type: "video/mp4" },
-    supplementary: { count: 10, type: "application/pdf" },
   };
   const pending = new Map();
   const urls = new Map();
@@ -67,21 +66,5 @@
     link.href = "https://github.com/Carlofkl/DreamLite2-project/releases/download/site-media/overview.mp4";
     link.textContent = "Open the project video online";
     video.after(link);
-  });
-
-  const supplement = document.getElementById("supplementary-download");
-  supplement.addEventListener("click", async event => {
-    if (supplement.protocol === "blob:") return;
-    event.preventDefault();
-    if (supplement.getAttribute("aria-busy") === "true") return;
-    supplement.setAttribute("aria-busy", "true");
-    try {
-      supplement.href = await getUrl("supplementary");
-      supplement.click();
-    } catch {
-      location.assign(supplement.href);
-    } finally {
-      supplement.removeAttribute("aria-busy");
-    }
   });
 })();
