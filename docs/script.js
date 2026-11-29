@@ -44,7 +44,8 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     const region=viewer.querySelector(".air-region"), feedback=viewer.querySelector(".feedback");
     const samples=document.createElement("canvas");samples.width=samples.height=1;
     const ctx=samples.getContext("2d",{willReadFrequently:true});
-    let key, rate,revision=0, radioTimer=0;
+    let rate = 2;
+    let key, revision=0, radioTimer=0;
     expand.innerHTML=icon("expand");
     const duration=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration:clips[key].seconds;
     function update(){
@@ -73,12 +74,16 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     async function start(){
       const current=revision;
       if(video.ended)video.currentTime=0;
-      try{document.querySelectorAll("video").forEach(other=>{if(other!==video)other.pause();});video.playbackRate=rate;await video.play();if(current===revision)feedback.textContent="";}
+      try {
+        video.playbackRate = rate;
+        await video.play();
+        if (current === revision) feedback.textContent = "";
+      }
       catch(err){if(current===revision&&err.name!=="AbortError")feedback.textContent="Playback could not start. Press play to try again.";}
     }
     function toggle(){if(video.paused||video.ended)start();else video.pause();}
     function select(next,autoplay=false){
-      revision++;video.pause();key=next;rate=1;
+      revision++;video.pause();key=next;
       viewer.dataset.radio=(next==="multi"||next==="single")?"redrawn":"native";
       clearTimeout(radioTimer);region.style.backgroundColor="#fdfdfd";region.firstElementChild.style.filter="";
       video.poster=asset(key+".webp");video.src=asset(key+".mp4");
