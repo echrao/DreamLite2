@@ -39,6 +39,7 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     slot.append(document.querySelector("#viewer-template").content.cloneNode(true));
     const viewer=slot.querySelector(".viewer");
     const video=viewer.querySelector("video");
+    video.muted = true;
     const play=viewer.querySelector(".play"), screen=viewer.querySelector(".screen-action"), seek=viewer.querySelector(".scrub");
     const expand=viewer.querySelector(".expand"), speed=viewer.querySelector(".speed"), time=viewer.querySelector(".clock");
     const region=viewer.querySelector(".air-region"), feedback=viewer.querySelector(".feedback");
@@ -84,6 +85,7 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     function toggle(){if(video.paused||video.ended)start();else video.pause();}
     function select(next,autoplay=false){
       revision++;video.pause();key=next;
+      video.autoplay = autoplay;
       viewer.dataset.radio=(next==="multi"||next==="single")?"redrawn":"native";
       clearTimeout(radioTimer);region.style.backgroundColor="#fdfdfd";region.firstElementChild.style.filter="";
       video.poster=asset(key+".webp");video.src=asset(key+".mp4");
@@ -99,7 +101,7 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     for(const name of ["play","pause","loadedmetadata","timeupdate","ended","ratechange"]){
       video.addEventListener(name,()=>{if(key)update();});
     }
-    video.addEventListener("playing",radioLoop);
+    video.addEventListener("playing",()=>{feedback.textContent="";radioLoop();});
     video.addEventListener("seeked",radioColor);
     video.addEventListener("pause",()=>{clearTimeout(radioTimer);radioColor();});
     video.addEventListener("error",()=>{feedback.textContent="This video could not load. Reload the page to try again.";});
@@ -125,7 +127,7 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     for(const button of card.querySelectorAll("[data-clip]")){
       button.addEventListener("click",()=>{if(key!==button.dataset.clip)select(button.dataset.clip,!video.paused);});
     }
-    select(card.dataset.card==="editing"?"single":card.dataset.card);
+    select(card.dataset.card==="editing"?"single":card.dataset.card, true);
   }
 })();
 
