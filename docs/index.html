@@ -7,7 +7,7 @@
 <meta name="description" content="Explore DreamLite2 image generation, single- and multi-image editing, and interactive editing recorded on iPhone 17 Pro.">
 <title>DreamLite2 — Efficient On-Device Image Generation and Editing</title>
 <link rel="icon" href="assets/image-01.webp">
-<link rel="stylesheet" href="styles.css?v=highlights-4">
+<link rel="stylesheet" href="styles.css?v=interactive-edits">
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to project video</a>
@@ -201,6 +201,188 @@
     </div>
   </section>
 
+<section class="results-section" id="interactive-editing" aria-labelledby="interactive-editing-title">
+    <h2 class="section-title" id="interactive-editing-title">Interactive Editing</h2>
+    <p class="samples-instruction annotation-description">DreamLite2 also supports user-drawn annotations to guide edits, enabling spatial control beyond textual instructions.</p>
+    <div class="annotation-gallery">
+      <article class="annotation-example" aria-labelledby="annotation-snow-hiker" style="--ink-x:0%;--ink-y:0%">
+        <div class="annotation-heading">
+          <h3 id="annotation-snow-hiker">Snow hiker</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Snow hiker edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Snow hiker · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Snow hiker" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/snow-hiker-input.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A blue sketch of a seated hiker on a snowy forest trail">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Snow hiker · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Snow hiker" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/snow-hiker-result.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A hiker wearing black goggles sits in the snow">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-seaside-photographer" style="--ink-x:33.333333%;--ink-y:0%">
+        <div class="annotation-heading">
+          <h3 id="annotation-seaside-photographer">Seaside photographer</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Seaside photographer edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Seaside photographer · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Seaside photographer" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/seaside-photographer-input.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A purple outline of a photographer on a seaside promenade">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Seaside photographer · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Seaside photographer" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/seaside-photographer-result.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A woman raises a camera to her eye by the sea">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-ceramic-teapot" style="--ink-x:66.666667%;--ink-y:0%">
+        <div class="annotation-heading">
+          <h3 id="annotation-ceramic-teapot">Ceramic teapot</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Ceramic teapot edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Ceramic teapot · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Ceramic teapot" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/ceramic-teapot-input.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A red teapot outline on a sunlit wooden table">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Ceramic teapot · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Ceramic teapot" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/ceramic-teapot-result.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A glazed blue teapot on the wooden table">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-windowsill-cat" style="--ink-x:100%;--ink-y:0%">
+        <div class="annotation-heading">
+          <h3 id="annotation-windowsill-cat">Windowsill cat</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Windowsill cat edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Windowsill cat · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Windowsill cat" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/windowsill-cat-input.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A blue sketch of a cat with one paw raised on a windowsill">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Windowsill cat · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Windowsill cat" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/windowsill-cat-result.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="An orange tabby raises its paw on the windowsill">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-strawberry-cake" style="--ink-x:0%;--ink-y:100%">
+        <div class="annotation-heading">
+          <h3 id="annotation-strawberry-cake">Strawberry cake</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Strawberry cake edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Strawberry cake · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Strawberry cake" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/strawberry-cake-input.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A pink cake outline on a white plate">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Strawberry cake · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Strawberry cake" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/strawberry-cake-result.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A strawberry cream cake on the plate">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-hanfu-hairpins" style="--ink-x:33.333333%;--ink-y:100%">
+        <div class="annotation-heading">
+          <h3 id="annotation-hanfu-hairpins">Hanfu hair ornaments</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Hanfu hair ornaments edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Hanfu hair ornaments · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Hanfu hair ornaments" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/hanfu-hairpins-input.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Two red boxes mark positions on a woman’s updo">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Hanfu hair ornaments · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Hanfu hair ornaments" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/hanfu-hairpins-result.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="Floral hair ornaments decorate the marked positions on her updo">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-golf-sunglasses" style="--ink-x:66.666667%;--ink-y:100%">
+        <div class="annotation-heading">
+          <h3 id="annotation-golf-sunglasses">Crocodile’s sunglasses</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Crocodile’s sunglasses edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Crocodile’s sunglasses · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Crocodile’s sunglasses" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/golf-sunglasses-input.webp" width="1312" height="1328" loading="lazy" decoding="async" alt="Bright blue marks cover the sunglasses of a toy crocodile holding a golf club">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Crocodile’s sunglasses · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Crocodile’s sunglasses" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/golf-sunglasses-result.webp" width="1312" height="1328" loading="lazy" decoding="async" alt="The crocodile wears glossy reddish-brown sunglasses">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="annotation-example" aria-labelledby="annotation-lab-counter" style="--ink-x:100%;--ink-y:100%">
+        <div class="annotation-heading">
+          <h3 id="annotation-lab-counter">Laboratory counter</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Laboratory counter edit" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
+          </button>
+        </div>
+        <div class="annotation-pair">
+          <figure class="annotation-view" data-title="Laboratory counter · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Laboratory counter" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/lab-counter-input.webp" width="1664" height="936" loading="lazy" decoding="async" alt="A translucent blue marking covers the petri dishes on a laboratory bench">
+            </button>
+            <figcaption>Annotated input</figcaption>
+          </figure>
+          <figure class="annotation-view" data-title="Laboratory counter · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Laboratory counter" aria-haspopup="dialog">
+              <img src="assets/interactive-edits/lab-counter-result.webp" width="1664" height="936" loading="lazy" decoding="async" alt="The marked area of the laboratory bench is clear">
+            </button>
+            <figcaption>Edited result</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
 <section class="results-section" id="paper" aria-labelledby="paper-title">
 <h2 class="section-title" id="paper-title">About DreamLite2</h2>
 <div class="research-copy">
@@ -325,7 +507,7 @@
   </div>
 </template>
 <dialog id="expanded" aria-label="Expanded example"><div class="modal-shell"><div class="modal-heading"><h2></h2><button type="button" id="close-dialog" aria-label="Close expanded player">Close</button></div><div class="modal-target"></div></div></dialog>
-<dialog id="figure-view" aria-labelledby="figure-label"><div class="figure-toolbar"><h2 id="figure-label"></h2><div><button type="button" id="figure-zoom" aria-pressed="false">Zoom in</button><button type="button" id="figure-close" aria-label="Close figure">Close</button></div></div><div class="figure-scroll" tabindex="0" aria-label="Figure detail"><img alt=""></div></dialog>
+<dialog id="figure-view" aria-labelledby="figure-label"><div class="figure-toolbar"><h2 id="figure-label"></h2><div><button type="button" id="annotation-switch" hidden>Show edited result</button><button type="button" id="figure-zoom" aria-pressed="false">Zoom in</button><button type="button" id="figure-close" aria-label="Close figure">Close</button></div></div><div class="figure-scroll" tabindex="0" aria-label="Figure detail"><img alt=""></div></dialog>
 <dialog id="sample-view" aria-label="Sample detail">
   <div class="sample-tools">
     <div class="sample-paging">
@@ -347,5 +529,6 @@
 </dialog>
 <script src="site-config.js"></script>
 <script src="script.js"></script>
+<script src="interactive-edits.js"></script>
 <script src="offline-media.js"></script>
 </body></html>

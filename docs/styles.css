@@ -160,3 +160,81 @@ main{max-width:1280px;padding-top:48px}.mast{margin-bottom:35px}.wordmark{width:
 @media (max-width: 740px) {
   .resource-contact { grid-template-columns: 1fr; gap: 36px; }
 }
+
+
+/* Annotated editing examples */
+.annotation-description { max-width: 64ch; }
+.annotation-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px) clamp(18px, 2.8vw, 38px);
+  align-items: start;
+}
+.annotation-example { min-width: 0; }
+.annotation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.annotation-heading h3 { margin: 0; font-size: clamp(1rem, 1.5vw, 1.2rem); letter-spacing: -.025em; }
+.annotation-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #47647c;
+  font-size: .8rem;
+}
+.annotation-replay:hover, .annotation-replay:focus-visible { background: #edf3f8; }
+.annotation-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); }
+.annotation-view { margin: 0; min-width: 0; }
+.annotation-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #eff3f6;
+  cursor: zoom-in;
+}
+.annotation-image:focus-visible { outline: 2px solid #256b9d; outline-offset: 3px; }
+.annotation-image img { display: block; width: 100%; height: auto; }
+.annotation-view figcaption { margin-top: 6px; color: #596b7b; font-size: .8rem; }
+.annotation-image .annotation-overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.annotation-ink {
+  filter: grayscale(1) contrast(.3) brightness(1.65);
+  -webkit-mask: url("assets/interactive-edits/ink-mask.webp") var(--ink-x) var(--ink-y) / 400% 200% no-repeat;
+  mask: url("assets/interactive-edits/ink-mask.webp") var(--ink-x) var(--ink-y) / 400% 200% no-repeat;
+}
+.annotation-playing .annotation-ink { animation: annotation-ink-in 850ms ease-in-out both; }
+.annotation-playing .annotation-before { animation: annotation-edit-in 950ms 750ms cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes annotation-ink-in {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(100% 0 0 0); }
+}
+@keyframes annotation-edit-in {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+@media (max-width: 740px) {
+  .annotation-gallery { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .annotation-overlay, .annotation-replay { display: none; }
+}
+
+@media (max-width: 740px) {
+  #figure-view:has(#annotation-switch:not([hidden])) .figure-toolbar > div { justify-content: center; flex-wrap: wrap; }
+}
