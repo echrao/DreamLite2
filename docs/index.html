@@ -7,7 +7,7 @@
 <meta name="description" content="Explore DreamLite2 image generation, single- and multi-image editing, and interactive editing recorded on iPhone 17 Pro.">
 <title>DreamLite2 — Efficient On-Device Image Generation and Editing</title>
 <link rel="icon" href="assets/image-01.webp">
-<link rel="stylesheet" href="styles.css?v=interactive-edits">
+<link rel="stylesheet" href="styles.css?v=interactive-prompts">
 </head>
 <body>
 <a class="skip-link" href="#overview">Skip to project video</a>
@@ -226,6 +226,7 @@
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Turn the drawn figure into a real male hiker sitting on the snowy ground, and add a female hiker in a red coat in the background.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-seaside-photographer" style="--ink-x:33.333333%;--ink-y:0%">
         <div class="annotation-heading">
@@ -248,6 +249,7 @@
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Turn the drawn figure into a real woman holding a camera to her eye, and add a small white sailboat on the water in the background.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-ceramic-teapot" style="--ink-x:66.666667%;--ink-y:0%">
         <div class="annotation-heading">
@@ -270,6 +272,7 @@
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Turn the drawn teapot into a real blue ceramic teapot, and add a matching cup of tea beside it.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-windowsill-cat" style="--ink-x:100%;--ink-y:0%">
         <div class="annotation-heading">
@@ -292,6 +295,7 @@
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Turn the drawn cat into a real orange tabby sitting on the windowsill, and add a butterfly just above its raised paw.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-strawberry-cake" style="--ink-x:0%;--ink-y:100%">
         <div class="annotation-heading">
@@ -314,6 +318,7 @@
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Generate a real strawberry cream cake on the plate based on the drawn sketch, and add a single lit candle on top.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-hanfu-hairpins" style="--ink-x:33.333333%;--ink-y:100%">
         <div class="annotation-heading">
@@ -336,50 +341,53 @@
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Add a delicate gold hairpin shaped like a sprig of plum blossoms to the upper-left red box on the woman’s updo. Add a matching gold hairpin with a short pearl tassel to the box on the right. Match the ornaments to her pale green Hanfu and remove both red boxes.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-golf-sunglasses" style="--ink-x:66.666667%;--ink-y:100%">
         <div class="annotation-heading">
-          <h3 id="annotation-golf-sunglasses">Crocodile’s sunglasses</h3>
-          <button type="button" class="annotation-replay" aria-label="Replay Crocodile’s sunglasses edit" hidden>
+          <h3 id="annotation-golf-sunglasses">Replace Crocodile’s sunglasses</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay Replace Crocodile’s sunglasses edit" hidden>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
           </button>
         </div>
         <div class="annotation-pair">
-          <figure class="annotation-view" data-title="Crocodile’s sunglasses · Annotated input">
-            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Crocodile’s sunglasses" aria-haspopup="dialog">
+          <figure class="annotation-view" data-title="Replace Crocodile’s sunglasses · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Replace Crocodile’s sunglasses" aria-haspopup="dialog">
               <img src="assets/interactive-edits/golf-sunglasses-input.webp" width="1312" height="1328" loading="lazy" decoding="async" alt="Bright blue marks cover the sunglasses of a toy crocodile holding a golf club">
             </button>
             <figcaption>Annotated input</figcaption>
           </figure>
-          <figure class="annotation-view" data-title="Crocodile’s sunglasses · Edited result">
-            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Crocodile’s sunglasses" aria-haspopup="dialog">
+          <figure class="annotation-view" data-title="Replace Crocodile’s sunglasses · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Replace Crocodile’s sunglasses" aria-haspopup="dialog">
               <img src="assets/interactive-edits/golf-sunglasses-result.webp" width="1312" height="1328" loading="lazy" decoding="async" alt="The crocodile wears glossy reddish-brown sunglasses">
             </button>
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Replace the matte blue sunglasses on the golf-playing crocodile in the first image with glossy reddish-brown ones featuring metallic inner edge details, keeping all other elements unchanged.</p>
       </article>
       <article class="annotation-example" aria-labelledby="annotation-lab-counter" style="--ink-x:100%;--ink-y:100%">
         <div class="annotation-heading">
-          <h3 id="annotation-lab-counter">Laboratory counter</h3>
-          <button type="button" class="annotation-replay" aria-label="Replay Laboratory counter edit" hidden>
+          <h3 id="annotation-lab-counter">remove petri dishes</h3>
+          <button type="button" class="annotation-replay" aria-label="Replay remove petri dishes edit" hidden>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay
           </button>
         </div>
         <div class="annotation-pair">
-          <figure class="annotation-view" data-title="Laboratory counter · Annotated input">
-            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for Laboratory counter" aria-haspopup="dialog">
+          <figure class="annotation-view" data-title="remove petri dishes · Annotated input">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge annotated input for remove petri dishes" aria-haspopup="dialog">
               <img src="assets/interactive-edits/lab-counter-input.webp" width="1664" height="936" loading="lazy" decoding="async" alt="A translucent blue marking covers the petri dishes on a laboratory bench">
             </button>
             <figcaption>Annotated input</figcaption>
           </figure>
-          <figure class="annotation-view" data-title="Laboratory counter · Edited result">
-            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for Laboratory counter" aria-haspopup="dialog">
+          <figure class="annotation-view" data-title="remove petri dishes · Edited result">
+            <button type="button" class="annotation-image" data-figure aria-label="Enlarge edited result for remove petri dishes" aria-haspopup="dialog">
               <img src="assets/interactive-edits/lab-counter-result.webp" width="1664" height="936" loading="lazy" decoding="async" alt="The marked area of the laboratory bench is clear">
             </button>
             <figcaption>Edited result</figcaption>
           </figure>
         </div>
+        <p class="annotation-prompt"><span class="annotation-prompt-label">Edit prompt</span> Remove the semi-transparent light blue overlay and six purple petri dishes from the first lab image, then restore the counter surface underneath to match the surrounding bench.</p>
       </article>
     </div>
   </section>
