@@ -7,7 +7,8 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     generation: {title:"Image Generation", seconds:18.25, resultAt:433 / 30},
     single: {title:"Single-image Editing", seconds:10.45, resultAt:5.2, description:"Remove the glasses from a portrait."},
     multi: {title:"Multi-image Editing", seconds:9.63, resultAt:178 / 30, description:"Bring a cat and a puppy into the same lakeside campsite."},
-    interactive: {title:"Interactive Editing", seconds:37.57, resultAt:32.7}
+    interactive: {title:"Interactive Editing", seconds:37.57, resultAt:1055 / 30, holdAt:35.8, closeAt:36.3,
+      speedHint:"Mixed speed: 2× until the portrait opens, then 0.75× with a two-second hold. Switch to 1×."}
   };
   const paths = {
     play:'<path d="M6 3.8a.8.8 0 0 1 1.22-.66l11.5 7.4a.8.8 0 0 1 0 1.34l-11.5 7.4A.8.8 0 0 1 6 18.6z" fill="currentColor"/>',
@@ -46,27 +47,39 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     const samples=document.createElement("canvas");samples.width=samples.height=1;
     const ctx=samples.getContext("2d",{willReadFrequently:true});
     let mixedSpeed = true;
-    let speedTimer;
+    let speedTimer, holdTimer = 0;
+    let holdPassed = false;
     let key, revision=0, radioTimer=0;
     expand.innerHTML=icon("expand");
     const duration=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration:clips[key].seconds;
     function syncSpeed(){
       clearTimeout(speedTimer);
-      const remaining = clips[key].resultAt - video.currentTime;
-      const rate = mixedSpeed ? (remaining > 0 ? 2 : 0.75) : 1;
+      const {resultAt, holdAt, closeAt} = clips[key];
+      const now = video.currentTime;
+      if (now < holdAt) holdPassed = false;
+      const rate = mixedSpeed ? (now < resultAt ? 2 : 0.75) : 1;
       if (video.playbackRate !== rate) video.playbackRate = rate;
       const label = rate + "×";
       if (speed.textContent !== label) speed.textContent = label;
       const hint = mixedSpeed
-        ? "Mixed speed: 2× until the result, then 0.75×. Switch to 1×."
+        ? (clips[key].speedHint || "Mixed speed: 2× until the result, then 0.75×. Switch to 1×.")
         : "Playing at 1×. Switch to mixed speed.";
       if (speed.title !== hint) {
         speed.title = hint;
         speed.setAttribute("aria-label", hint);
       }
-      if (mixedSpeed && remaining > 0 && !video.paused && !video.seeking && video.readyState >= 3) {
-        speedTimer = setTimeout(syncSpeed, Math.max(30, 1000 * remaining / rate));
+      if (!mixedSpeed || video.paused || video.seeking || video.readyState < 3) return;
+      if (holdAt !== undefined && !holdPassed && now >= holdAt && now < closeAt) {
+        holdPassed = true;
+        holdTimer = setTimeout(() => {
+          holdTimer = 0;
+          start();
+        }, 2000);
+        video.pause();
+        return;
       }
+      const next = now < resultAt ? resultAt : holdAt;
+      if (next !== undefined && now < next) speedTimer = setTimeout(syncSpeed, Math.max(20, 1000 * (next - now) / rate));
     }
     function update(){
       syncSpeed();
@@ -74,7 +87,7 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
       seek.max=total;seek.value=now;seek.style.setProperty("--progress",(now/total*100)+"%");
       seek.setAttribute("aria-valuetext",clock(now)+" of "+clock(total));
       time.textContent=clock(now)+" / "+clock(total);
-      const kind=video.ended?"replay":video.paused?"play":"pause";
+      const kind=video.ended?"replay":video.paused&&!holdTimer?"play":"pause";
       play.innerHTML=icon(kind);
       const action={replay:"Replay",play:"Play",pause:"Pause"}[kind]+" "+clips[key].title;
       play.setAttribute("aria-label",action);screen.setAttribute("aria-label",action);
@@ -102,8 +115,19 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
       }
       catch(err){if(current===revision&&err.name!=="AbortError")feedback.textContent="Playback could not start. Press play to try again.";}
     }
-    function toggle(){if(video.paused||video.ended)start();else video.pause();}
+    function clearHold(){
+      clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+    function pause(){
+      clearHold();
+      video.pause();
+      update();
+    }
+    function toggle(){if((video.paused&&!holdTimer)||video.ended)start();else pause();}
+    document.querySelector("#overview-video").addEventListener("play",pause);
     function select(next,autoplay=false){
+      clearHold();holdPassed = false;
       revision++;video.pause();key=next;
       video.autoplay = autoplay;
       viewer.dataset.radio=(next==="multi"||next==="single")?"redrawn":"native";
@@ -117,6 +141,11 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
       if(description)description.textContent=clips[key].description;
       update();if(autoplay)start();
     }
+    video.addEventListener("seeking",()=>{
+      // Seeking before the portrait (including a loop) arms the hold for the next pass.
+      holdPassed = video.currentTime >= clips[key].holdAt;
+      if (holdTimer) { clearHold(); start(); }
+    });
     for(const name of ["play","pause","loadedmetadata","seeking","seeked","timeupdate","ended","ratechange"]){
       video.addEventListener(name,()=>{if(key)update();});
     }
@@ -137,7 +166,8 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     speed.addEventListener("click",()=>{
       mixedSpeed = !mixedSpeed;
       video.defaultPlaybackRate = mixedSpeed ? 2 : 1;
-      syncSpeed();
+      if (holdTimer) { clearHold(); start(); }
+      else syncSpeed();
     });
     expand.addEventListener("click",()=>{
       expanded={viewer,slot,button:expand};
@@ -271,9 +301,6 @@ for (const [name, url] of Object.entries(window.DREAMLITE_LINKS || {})) {
   const link = document.querySelector(`[data-resource="${name}"]`);
   if (link) { link.href = url; if (/^https?:/.test(url)) { link.target = '_blank'; link.rel = 'noopener'; } }
 }
-document.querySelector('#overview-video').addEventListener('play', () => {
-  document.querySelectorAll('.viewer video').forEach(video => video.pause());
-});
 document.querySelector('#copy-citation').addEventListener('click', async () => {
   const text = document.querySelector('#bibtex').textContent;
   const status = document.querySelector('.citation-status');
