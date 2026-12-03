@@ -192,7 +192,7 @@ main{max-width:1280px;padding-top:48px}.mast{margin-bottom:35px}.wordmark{width:
 }
 .annotation-replay:hover, .annotation-replay:focus-visible { background: #edf3f8; }
 .annotation-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); }
-.annotation-view { position: relative; margin: 0; min-width: 0; }
+.annotation-view { margin: 0; min-width: 0; }
 .annotation-image {
   display: block;
   position: relative;
@@ -206,19 +206,6 @@ main{max-width:1280px;padding-top:48px}.mast{margin-bottom:35px}.wordmark{width:
 }
 .annotation-image:focus-visible { outline: 2px solid #256b9d; outline-offset: 3px; }
 .annotation-image img { display: block; width: 100%; height: auto; }
-.annotation-view figcaption {
-  position: absolute;
-  top: clamp(3px, .4vw, 5px);
-  right: clamp(3px, .4vw, 5px);
-  z-index: 1;
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: rgb(18 32 44 / 80%);
-  color: #fff;
-  font-size: clamp(.6rem, .9vw, .65rem);
-  line-height: 1.3;
-  pointer-events: none;
-}
 .annotation-prompt {
   margin: 10px 0 0;
   color: #405365;
