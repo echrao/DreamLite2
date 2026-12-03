@@ -4,10 +4,10 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
   const media = window.DREAMLITE_MEDIA || {};
   const asset = file => media[file] || "media/" + file;
   const clips = {
-    generation: {title:"Image Generation", seconds:18.25},
-    single: {title:"Single-image Editing", seconds:10.45, description:"Remove the glasses from a portrait."},
-    multi: {title:"Multi-image Editing", seconds:9.63, description:"Bring a cat and a puppy into the same lakeside campsite."},
-    interactive: {title:"Interactive Editing", seconds:37.57}
+    generation: {title:"Image Generation", seconds:18.25, resultAt:433 / 30},
+    single: {title:"Single-image Editing", seconds:10.45, resultAt:5.2, description:"Remove the glasses from a portrait."},
+    multi: {title:"Multi-image Editing", seconds:9.63, resultAt:178 / 30, description:"Bring a cat and a puppy into the same lakeside campsite."},
+    interactive: {title:"Interactive Editing", seconds:37.57, resultAt:32.7}
   };
   const paths = {
     play:'<path d="M6 3.8a.8.8 0 0 1 1.22-.66l11.5 7.4a.8.8 0 0 1 0 1.34l-11.5 7.4A.8.8 0 0 1 6 18.6z" fill="currentColor"/>',
@@ -45,11 +45,31 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
     const region=viewer.querySelector(".air-region"), feedback=viewer.querySelector(".feedback");
     const samples=document.createElement("canvas");samples.width=samples.height=1;
     const ctx=samples.getContext("2d",{willReadFrequently:true});
-    let rate = 2;
+    let mixedSpeed = true;
+    let speedTimer;
     let key, revision=0, radioTimer=0;
     expand.innerHTML=icon("expand");
     const duration=()=>Number.isFinite(video.duration)&&video.duration>0?video.duration:clips[key].seconds;
+    function syncSpeed(){
+      clearTimeout(speedTimer);
+      const remaining = clips[key].resultAt - video.currentTime;
+      const rate = mixedSpeed ? (remaining > 0 ? 2 : 0.75) : 1;
+      if (video.playbackRate !== rate) video.playbackRate = rate;
+      const label = rate + "×";
+      if (speed.textContent !== label) speed.textContent = label;
+      const hint = mixedSpeed
+        ? "Mixed speed: 2× until the result, then 0.75×. Switch to 1×."
+        : "Playing at 1×. Switch to mixed speed.";
+      if (speed.title !== hint) {
+        speed.title = hint;
+        speed.setAttribute("aria-label", hint);
+      }
+      if (mixedSpeed && remaining > 0 && !video.paused && !video.seeking && video.readyState >= 3) {
+        speedTimer = setTimeout(syncSpeed, Math.max(30, 1000 * remaining / rate));
+      }
+    }
     function update(){
+      syncSpeed();
       const total=duration(), now=Math.min(total,video.currentTime||0);
       seek.max=total;seek.value=now;seek.style.setProperty("--progress",(now/total*100)+"%");
       seek.setAttribute("aria-valuetext",clock(now)+" of "+clock(total));
@@ -76,7 +96,7 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
       const current=revision;
       if(video.ended)video.currentTime=0;
       try {
-        video.playbackRate = rate;
+        syncSpeed();
         await video.play();
         if (current === revision) feedback.textContent = "";
       }
@@ -90,15 +110,14 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
       clearTimeout(radioTimer);region.style.backgroundColor="#fdfdfd";region.firstElementChild.style.filter="";
       video.poster=asset(key+".webp");video.src=asset(key+".mp4");
       video.setAttribute("aria-label",clips[key].title+" screen recording on iPhone 17 Pro");
-      video.defaultPlaybackRate=rate;video.playbackRate=rate;video.load();feedback.textContent="";
+      video.defaultPlaybackRate = mixedSpeed ? 2 : 1;
+      video.load();feedback.textContent="";
       for(const b of card.querySelectorAll("[data-clip]"))b.setAttribute("aria-pressed",String(b.dataset.clip===key));
       const description=card.querySelector(".edit-description");
       if(description)description.textContent=clips[key].description;
-      speed.textContent=rate+"×";
-      speed.setAttribute("aria-label","Playback speed "+rate+"×, switch to "+(rate===2?1:2)+"×");
       update();if(autoplay)start();
     }
-    for(const name of ["play","pause","loadedmetadata","timeupdate","ended","ratechange"]){
+    for(const name of ["play","pause","loadedmetadata","seeking","seeked","timeupdate","ended","ratechange"]){
       video.addEventListener(name,()=>{if(key)update();});
     }
     video.addEventListener("playing",()=>{feedback.textContent="";radioLoop();});
@@ -116,8 +135,9 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
       }
     });
     speed.addEventListener("click",()=>{
-      rate=rate===2?1:2;video.defaultPlaybackRate=rate;video.playbackRate=rate;
-      speed.textContent=rate+"×";speed.setAttribute("aria-label","Playback speed "+rate+"×, switch to "+(rate===2?1:2)+"×");update();
+      mixedSpeed = !mixedSpeed;
+      video.defaultPlaybackRate = mixedSpeed ? 2 : 1;
+      syncSpeed();
     });
     expand.addEventListener("click",()=>{
       expanded={viewer,slot,button:expand};
