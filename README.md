@@ -1,3 +1,3 @@
 # DreamLite2
 
-Code is coming soon.
+The inference code has not been publicly released.
