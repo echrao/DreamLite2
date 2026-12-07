@@ -66,7 +66,7 @@
       seen.add(example);
       play(example);
     }
-    timers.set(example, setInterval(() => play(example, false), 6000));
+    timers.set(example, setInterval(() => play(example, false), 5000));
   }
 
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {

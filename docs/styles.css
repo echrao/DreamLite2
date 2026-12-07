@@ -154,6 +154,24 @@ main{max-width:1280px;padding-top:48px}.mast{margin-bottom:35px}.wordmark{width:
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6%;
 }
+.contact-card {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #e4e9f1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(28, 51, 77, .06);
+}
+.contact-card h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 1.45rem; line-height: 1.2; letter-spacing: -.025em; }
+.contact-card h2 svg { width: 22px; height: 22px; color: #2863cc; }
+.contact-intro { margin: 18px 0 24px; color: #58677a; font-size: 1rem; line-height: 1.6; }
+.contact-people { display: grid; gap: 18px; font-style: normal; }
+.contact-person { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 13px; }
+.contact-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: #255bc4; background: #e7efff; }
+.contact-icon svg { width: 21px; height: 21px; }
+.contact-name { display: block; font-weight: 650; color: #202d3e; line-height: 1.45; }
+.contact-person a { color: #245bc0; overflow-wrap: anywhere; line-height: 1.5; }
+.contact-card a:focus-visible { outline: 2px solid #2863cc; outline-offset: 3px; border-radius: 2px; }
 .table-scroll .latency-table { min-width: 640px; }
 .latency-table .model-size > * { border-top: 1px solid #dce4ec; }
 .visitors-badge { margin-top: 12px; height: 20px; }
