@@ -31,21 +31,20 @@
     return image;
   }
 
-  async function play(example) {
+  async function play(example, animateInput = true) {
     clear(example);
     if (reducedMotion.matches) return;
     const run = {};
     active.set(example, run);
     const [input, result] = example.querySelectorAll(".annotation-image > img");
     try {
-      await Promise.all([input.decode(), result.decode(), loadMask()]);
+      await Promise.all([input.decode(), result.decode(), animateInput && loadMask()]);
       if (active.get(example) !== run || reducedMotion.matches) return;
-      const ink = overlay(input, "ink");
       const before = overlay(input, "before");
       before.addEventListener("animationend", () => {
         if (active.get(example) === run) clear(example);
       }, {once: true});
-      input.after(ink);
+      if (animateInput) input.after(overlay(input, "ink"));
       result.after(before);
       example.classList.add("annotation-playing");
     } catch {
@@ -53,21 +52,48 @@
     }
   }
 
+  const visible = new Set();
+  const seen = new WeakSet();
+  const timers = new Map();
+  function scheduleReplay(example) {
+    clearInterval(timers.get(example));
+    timers.delete(example);
+    if (!visible.has(example) || document.hidden || reducedMotion.matches) {
+      clear(example);
+      return;
+    }
+    if (!seen.has(example)) {
+      seen.add(example);
+      play(example);
+    }
+    timers.set(example, setInterval(() => play(example, false), 6000));
+  }
+
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) {
-        observer.unobserve(entry.target);
-        play(entry.target);
-      }
+      if (entry.isIntersecting && entry.intersectionRatio >= .35) visible.add(entry.target);
+      else visible.delete(entry.target);
+      scheduleReplay(entry.target);
     }
   }, {threshold: .35}) : null;
 
   for (const example of examples) {
     const replay = example.querySelector(".annotation-replay");
     replay.hidden = false;
-    replay.addEventListener("click", () => play(example));
-    observer?.observe(example);
+    replay.addEventListener("click", () => {
+      seen.add(example);
+      scheduleReplay(example);
+      play(example);
+    });
+    if (observer) observer.observe(example);
+    else {
+      visible.add(example);
+      scheduleReplay(example);
+    }
   }
+  function refreshReplays() { examples.forEach(scheduleReplay); }
+  document.addEventListener("visibilitychange", refreshReplays);
+  reducedMotion.addEventListener("change", refreshReplays);
   // Keep the same view and zoom when comparing the two full-size images.
   const dialog = document.querySelector("#figure-view");
   const toggle = dialog.querySelector("#annotation-switch");
@@ -97,7 +123,4 @@
   });
   dialog.addEventListener("close", () => { toggle.hidden = true; });
 
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) examples.forEach(clear);
-  });
 })();
