@@ -171,9 +171,9 @@ main{max-width:1280px;padding-top:48px}.mast{margin-bottom:35px}.wordmark{width:
 .info-icon svg { width: 21px; height: 21px; }
 .info-icon-code { color: #16705e; background: #e8f5ef; }
 .info-icon-weights { color: #6947a1; background: #f1ecfa; }
+.info-icon-demo { color: #9a5705; background: #fff3de; }
 .info-icon-join { color: #b52569; background: #fbe9f2; }
 .info-name { display: block; font-weight: 650; color: #202d3e; line-height: 1.45; }
-.resource-status { color: #58677a; font-size: .94rem; line-height: 1.5; }
 .info-row a { color: #245bc0; overflow-wrap: anywhere; line-height: 1.5; }
 .info-card a:focus-visible { outline: 2px solid #2863cc; outline-offset: 3px; border-radius: 2px; }
 #contact { container-type: inline-size; }

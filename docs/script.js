@@ -295,11 +295,15 @@ window.DREAMLITE_MEDIA={"generation.mp4":"assets/generation.mp4","generation.web
   });
 })();
 
-// Resource URLs are maintained in site-config.js.
-for (const [name, url] of Object.entries(window.DREAMLITE_LINKS || {})) {
+// Keep the header buttons and Resources card in sync with site-config.js.
+for (const link of document.querySelectorAll('[data-resource]')) {
+  const url = window.DREAMLITE_LINKS?.[link.dataset.resource];
   if (!url) continue;
-  const link = document.querySelector(`[data-resource="${name}"]`);
-  if (link) { link.href = url; if (/^https?:/.test(url)) { link.target = '_blank'; link.rel = 'noopener'; } }
+  link.href = url;
+  if (/^https?:/.test(url)) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
 }
 document.querySelector('#copy-citation').addEventListener('click', async () => {
   const text = document.querySelector('#bibtex').textContent;
